@@ -42,9 +42,9 @@
 })
 
 #let def(Beweis: none, diamond: true, body) = Aussage("Definition", body, diamond: diamond)
-#let bem(Beweis: none, diamond: true, body) = Aussage("Bemerkung", body, diamond: diamond)
+#let rem(Beweis: none, diamond: true, body) = Aussage("Remark", body, diamond: diamond)
 #let lem(Beweis: none, diamond: true, body) = Aussage("Lemma", body, diamond: diamond)
-#let kor(Beweis: none, diamond: true, body) = Aussage("Korollar", body, diamond: diamond)
+#let cor(Beweis: none, diamond: true, body) = Aussage("Corollary", body, diamond: diamond)
 #let prop(Beweis: none, diamond: true, body) = Aussage("Proposition", body, diamond: diamond)
-#let bsp(Beweis: none, diamond: true, body) = Aussage("Beispiel", body, diamond: diamond)
+#let ex(Beweis: none, diamond: true, body) = Aussage("Example", body, diamond: diamond)
 #let theorem(Beweis: none, diamond: true, body) = Aussage("Theorem", body, diamond: diamond)
