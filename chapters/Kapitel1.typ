@@ -1,5 +1,16 @@
 #import "../utils/defines.typ": *
 
+#import "@preview/cetz:0.5.3": canvas, draw
+
+= From last week
+
+#theorem[
+  For $f in D("Ch")$ there is a unique $abs(nabla f)_* in L^2 (m)$, the relaxed gradient, s.t.
+  - $"Ch"(f)=1/2 integral abs(nabla f)_*^2 dd(m)$
+
+  - there are lipschitz $f_n->f$ in $L^2(m)$ with $"lip" f_n->abs(nabla f)_*$ in $L^2(m)$.
+] <RelaxedGradient>
+
 = Preliminaries <NameKapitel1>
 
 In this section, let $(X,d)$ be a metric space.
@@ -39,17 +50,78 @@ In this section, let $(X,d)$ be a metric space.
 ]*/
 
 #def[
-  For a function $E:X->RR union {oo}$ we define
+  For $a in RR$ let $(a)^+:=max{a,0}$. Then for a function $E:X->RR union {oo}$ we define
   $
-    abs(D^- E)(x):=limsup_(y->x) max{E(x)-E(y),0}/d(x,y) wide forall x in X.
+    abs(D^- E)(x):=limsup_(y->x) (E(x)-E(y))^+/d(x,y) wide forall x in X.
   $
 ]
+
+#ex[
+  Let $E:RR->RR$ be a function.
+
+  - If $E in C^1 (RR)$ then $abs(D^-E)(x)=abs(E'(x))$.
+
+  - For $E(x)=abs(x)$ we get $abs(D^-E)(x)=1$ for $x!=0$, but $abs(D^-E)(0)=0$, since $E(0)-E(y)=-abs(y)<=0$ for all $y$. In particular, $abs(D^-E)$ is only lower semicontinuous, see
+    @fig-abs-slope.
+      #figure(
+        grid(
+          columns: 2,
+          column-gutter: 2em,
+          canvas({
+            import draw: *
+            // axes
+            line((-2.2, 0), (2.2, 0), mark: (end: "stealth"))
+            line((0, -0.4), (0, 2.5), mark: (end: "stealth"))
+            content((2.2, 0), $x$, anchor: "west", padding: 0.1)
+            // ticks
+            for t in (-2, -1, 1, 2) {
+              line((t, -0.06), (t, 0.06))
+              content((t, -0.06), text(size: 8pt, $#t$), anchor: "north", padding: 0.1)
+            }
+            for t in (1, 2) {
+              line((-0.06, t), (0.06, t))
+              content((-0.15, t), text(size: 8pt, $#t$), anchor: "east")
+            }
+            // graph of |x|
+            line((-2, 2), (0, 0), (2, 2), stroke: blue + 1.2pt)
+            content((1.3, 1.9), text(fill: blue, $abs(x)$))
+          }),
+          canvas({
+            import draw: *
+            // axes
+            line((-2.2, 0), (2.2, 0), mark: (end: "stealth"))
+            line((0, -0.4), (0, 2.5), mark: (end: "stealth"))
+            content((2.2, 0), $x$, anchor: "west", padding: 0.1)
+            // ticks
+            for t in (-2, -1, 1, 2) {
+              line((t, -0.06), (t, 0.06))
+              content((t, -0.06), text(size: 8pt, $#t$), anchor: "north", padding: 0.1)
+            }
+            for t in (1, 2) {
+              line((-0.06, t), (0.06, t))
+              // label sits just above the tick so it does not collide with the graph at height 1
+              content((-0.18, t + 0.06), text(size: 8pt, $#t$), anchor: "south-east")
+            }
+            // graph of |D^- |x||
+            line((-2, 1), (-0.06, 1), stroke: red + 1.2pt)
+            line((0.06, 1), (2, 1), stroke: red + 1.2pt)
+            circle((0, 1), radius: 0.06, stroke: red + 1pt, fill: white)
+            circle((0, 0), radius: 0.06, stroke: red, fill: red)
+            content((1.3, 1.4), text(fill: red, $abs(D^- abs(dot))(x)$))
+          }),
+        ),
+        caption: [The function $abs(x)$ (left) and its descending slope $abs(D^- abs(dot))$ (right).],
+      ) <fig-abs-slope>
+  - A minimum always has decending slope zero.
+]
+
+
 
 = Idk?
 In this section, let $(M,d,m)$ be a compact metric measure space and $w_2:cal(P)_2 (M) times cal(P)_2 (M)->[0,oo)$ be the Wasserstein distance. 
 
 #rem[
-  In some sense, one can think of the probability measures $cal(P)(M)$ as a submanifold of the signed measures (by the regular value theorem). So, it's possible to define vector fields and it's gradients. In this sense, for any absolutely continuous curve $mu_t$ in $cal(P)_2 (M)$ there are multiple vector fields $v_t in Gamma(T cal(P)_2 (M))$ that solve the following continuity equation:
+  In some sense, one can think of the probability measures $cal(P)(M)$ as a submanifold of the signed measures (by the regular value theorem). So, it's possible to define vector fields and it's gradients. In this sense, for any absolutely continuous curve $mu_t$ in $cal(P)_2 (M)$ there are multiple vector fields $v_t in Gamma(T^*M)$ that solve the following continuity equation:
   $
     partial_t mu_t+nabla (v_t mu_t)=0.
   $
@@ -61,7 +133,7 @@ In this section, let $(M,d,m)$ be a compact metric measure space and $w_2:cal(P)
   $
     w_2 (mu_0,mu_1)=inf{integral_0^1 norm(v_t)_(L^2(mu_t))dd(t) | partial_t mu_t+nabla (v_t mu_t)=0}.
   $
-  Which is reminiscent of the length functional for geodesics on Riemannian manifolds. Here we see that the $L^2$-inner product w.r.t $mu_t$ could possibly be made into some kind of "metric tensor at $P_2 (M)_(mu_t)$".
+  Which is reminiscent of the length functional for geodesics on Riemannian manifolds. Here we see that the $L^2$-inner product w.r.t $mu_t$ could possibly be made into some kind of "metric tensor at $cal(P)_2 (M)_(mu_t)$". /* Thus, it makes sense, that we will later see that */
 ]
 
 We will use the following lemma to prove uniqueness for the Wasserstein-Gradient flow.
@@ -130,4 +202,90 @@ Let's recall some definitions from the previous talks:
 
 #proof[
 
+]
+
+We can also find a concrete formula for the slope. For this, we first need to prove "$<=$" in the special case where $f$ is Lipschitz:
+
+#theorem[
+  Let $f$ be Lipschitz with $0<epsilon<=f<=C$ and $integral f dd(m)=1$. Define $mu:=f m$. Then
+  $
+    abs(D^-"Ent"_m)^2(mu)<=integral ("lip"f)^2/f dd(m)/* =4 integral ("lip" sqrt(f))^2 dd(m) */
+  $
+] <WithLipschitzFirst>
+
+#proof[
+  Take $mu_n=f_n m->mu$ realizing the slope and optimal couplings $pi_n$ for each $(mu,mu_n)$. Convexity of $r log r$ gives $s log s-r log r>=(1+log r)(s-r)$. Then:
+  $
+    "Ent"_m (mu)-"Ent"_m (mu_n)&<=integral (1+ log f)(f-f_n)=integral (log f) f dd(m)-integral (log f) f_n dd(m) \
+    &=integral (log f) dd(mu)-integral (log f) dd(mu_n) \
+    &=integral log f(x) dd(pi_n)(x,y)-integral log f(y) dd(pi_n)(x,y) \
+    &=integral (log f(x)-log f(y)) dd(pi_n)(x,y) \
+    &<=integral (log f(x)-log f(y))^+/d(x,y) d(x,y) dd(pi_n) (x,y) \
+    &<=(integral L^2 dd(pi_n))^(1\/2) dot (integral  d^2 dd(pi_n))^(1\/2) \
+    &=(integral L^2 dd(pi_n))^(1\/2) dot w_2 (mu,mu_n). \
+  $
+  Where $L(x,y):=(log f(x)-log f(y))^+\/d(x,y), L(x,x):=("lip" f(x))\/f(x)$. Thus we have
+  $
+    abs(D^- "Ent"_m)^2 (mu)<=/* lim_(n->oo)integral L^2 dd(pi_n)= */liminf_(n->oo) integral L^2 dd(pi_n)=liminf_(n->oo)integral integral L^2(x,y) dd(pi_(n,x))(y) dd(mu)(x).
+  $
+  Since $integral (integral d^2(x,y) dd(pi_(n,x))(y))dd(mu)(x)=w_2^2 (mu,mu_n)->0$ as $n->oo$, after passing to a subsequence (which does not affect the inequality above, as it holds along every subsequence) we can assume
+  $
+    lim_(n->oo)integral d^2(x,y) dd(pi_(n,x))(y)=0 wide "for" mu"-a.e." x in M.
+  $
+  Moreover, $L$ is bounded: since $f>=epsilon$ we have $abs(log f(x)-log f(y))<=1/epsilon abs(f(x)-f(y))<="Lip"(f)/epsilon d(x,y)$, so $0<=L<=B:="Lip"(f)\/epsilon$ (also on the diagonal, as $"lip" f<="Lip" f$). Fix such an $x$ and $r>0$. Since $r^2 bb(1)_(M without B_r (x))(y)<=d^2(x,y)$, we get
+  $
+    integral_(M without B_r (x)) L^2(x,y) dd(pi_(n,x))(y)<=B^2 pi_(n,x)(M without B_r (x))<=B^2/r^2 integral d^2(x,y) dd(pi_(n,x))(y)->0.
+  $
+  Therefore
+  $
+    limsup_(n->oo) integral L^2(x,y) dd(pi_(n,x))(y)&<=limsup_(n->oo) integral_(B_r (x)) L^2(x,y) dd(pi_(n,x))(y)+limsup_(n->oo) integral_(M without B_r (x)) L^2(x,y) dd(pi_(n,x))(y) \
+    &<=sup_(y in B_r (x)) L^2(x,y).
+  $
+  Notice that $y|->L(x,y)$ is upper semicontinuous at $y=x$, since
+  $
+    limsup_(y->x) L(x,y)<="lip"(log f)(x)=("lip" f(x))/f(x)=L(x,x).
+  $
+  Letting $r arrow.b 0$ we thus get $limsup_(n->oo) integral L^2(x,y) dd(pi_(n,x))(y)<=L^2(x,x)$ for $mu$-a.e. $x in M$. As $0<=integral L^2(x,y) dd(pi_(n,x))(y)<=B^2$ and $mu$ is a probability measure, we may apply the reverse Fatou lemma:
+  $
+    abs(D^- "Ent"_m)^2 (mu)&<=limsup_(n->oo) integral integral L^2(x,y) dd(pi_(n,x))(y) dd(mu)(x)<=integral limsup_(n->oo) integral L^2(x,y) dd(pi_(n,x))(y) dd(mu)(x) \
+    &<=integral L^2(x,x) dd(mu)(x)=integral ("lip" f)^2/f^2 f dd(m)=integral ("lip" f)^2/f dd(m).
+  $
+]
+
+#Aussage("Kuwada-Lemma")[
+  Let $f_0 in L^2(m)$ be a function s.t. $f_0>=0$ and $integral f_0 dd(m)=1$ and whose heat flow is given by $f_t in L^2(m)$ for any $t>=0$. Then $mu_t:=f_t m$ is an absolutely continuous curve in $cal(P)_2 (M)$ and
+  $
+    abs(dot(mu)_t)^2<=I(f_t)=integral_{f_t>0} abs(nabla f_t)_*^2/f_t dd(m) wide "for a.e." t>0
+  $
+] <Kuwada-Lemma>
+
+#proof[
+
+]
+
+Thus, we can even show the following.
+
+#lem[
+  Let $"Ent"_m$ be $K$-convex. Then, for every $mu=f m$,
+  $
+    abs(D^- "Ent"_m)^2(mu)=I(f).
+  $
+]
+
+#proof[
+  "$gt.eq$": Let $f_t$ be the heat flow from $f_0:=f$ and let $mu_t:=f_t mu$. Then (because of @Kuwada-Lemma)
+  $
+    "Ent"_m (mu_0)-"Ent"_m (mu_t)=integral_0^t I(f_r) dd(r)>=1/2 integral_0^t I(f_r) dd(r)+1/2 integral_0^t abs(dot(mu)_r)^2 dd(r).
+  $
+  Using Cauchy-Schwarz:
+  $
+    >= 1/(2t)(integral_0^t sqrt(I(f_r)) dd(r))^2+1/(2 t)(integral_0^t abs(dot(mu)_r)dd(r))^2.
+  $ 
+  Then Young:
+  $
+    >=1/t (integral_0^t sqrt(I(f_r))dd(r))(integral_0^t abs(dot(mu)_r)dd(r))>=1/t (integral_0^t sqrt(I(f_r))dd(r)) w_2 (mu_0,mu_t)
+  $
+  Divide by $w_2 (mu_0,mu_t)$ and let $t->0$. The fisher information $I$ is lower semicontinuous since $I(f)=8"Ch"(sqrt(f))$ and $"Ch"$ is. 
+
+  "$<=$": In accordance to @RelaxedGradient choose Lipschitz $g_n->sqrt(f)$ in $L^2(m)$ with $"lip" g_n->abs(nabla sqrt(f))_*$ in $L^2(m)$.
 ]

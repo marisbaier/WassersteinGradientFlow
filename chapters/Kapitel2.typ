@@ -2,20 +2,7 @@
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
 = Chapter 2 <NameKapitel2>
-Let $(M,m,d)$ be a compact metric measure space with $M$, such that $"Ent"_m:cal(P)_2 (M)->RR union {oo}$ is $K$-convex.
-
-With the definition of the metric derivative, we can now state the Kuwada-Lemma.
-
-#Aussage("Kuwada-Lemma")[
-  Let $f_0 in L^2(m)$ be a function s.t. $f_0>=0$ and $integral f_0 dd(m)=1$ and whose heat flow is given by $f_t in L^2(m)$ for any $t>=0$. Then $mu_t:=f_t m$ is an absolutely continuous curve in $cal(P)_2 (M)$ and
-  $
-    abs(dot(mu)_t)^2<=I(f_t)=integral_M abs(nabla f_t)_*^2/f_t dd(m) wide "for a.e." t>0
-  $
-]
-
-#proof[
-
-]
+Let $(M,d,m)$ be a compact metric measure space with $M$, such that $"Ent"_m:cal(P)_2 (M)->RR union {oo}$ is $K$-convex.
 
 #def[
   We say that an absolutely continuous curve $mu:[0,oo)->cal(P)_2 (M)$ is the _gradient flow_ of $"Ent"_m$ if $mu$ satisfies the _Energy Dissipation Inequality_

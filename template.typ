@@ -70,6 +70,9 @@
             [#i.]
           }
           [#(counter(figure.where(kind: "Aussage")).at(el.location()).at(0))]
+        } else if el.func() == figure {
+          // ordinary figures (images, plots): "Figure 1"
+          [#el.supplement #el.counter.at(el.location()).at(0)]
         }
       })
     } else { it }

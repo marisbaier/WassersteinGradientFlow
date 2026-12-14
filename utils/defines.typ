@@ -23,6 +23,13 @@
   {
     block(context {
       set align(left)
+      // figures (plots, images) inside a statement should still be centered;
+      // the template sets `block(width: 100%)` for statements, which would
+      // stretch grids/stacks inside the figure and push their content to the left
+      show figure: it => if it.kind == "Aussage" { it } else {
+        set block(width: auto)
+        align(center, it)
+      }
       box(strong({
         [#title ]
         counter(heading).display()
