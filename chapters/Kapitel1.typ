@@ -121,7 +121,7 @@ In this section, let $(X,d)$ be a metric space.
 In this section, let $(M,d,m)$ be a compact metric measure space and $w_2:cal(P)_2 (M) times cal(P)_2 (M)->[0,oo)$ be the Wasserstein distance. 
 
 #rem[
-  In some sense, one can think of the probability measures $cal(P)(M)$ as a submanifold of the signed measures (by the regular value theorem). So, it's possible to define vector fields and it's gradients. In this sense, for any absolutely continuous curve $mu_t$ in $cal(P)_2 (M)$ there are multiple vector fields $v_t in Gamma(T^*M)$ that solve the following continuity equation:
+  In some sense, one can think of the absolutely continuous measures as a submanifold of the signed measures. So, it's possible to define vector fields and it's gradients. In this sense, for any absolutely continuous curve $mu_t$ in $cal(P)_2 (M)$ there are multiple vector fields $v_t in Gamma(T^*M)$ that solve the following continuity equation:
   $
     partial_t mu_t+nabla (v_t mu_t)=0.
   $
@@ -190,9 +190,9 @@ Let's recall some definitions from the previous talks:
 ]
 
 #lem[
-  If $"Ent"_m$ is $K$-convex and lower semicontinuous, we have
+  Let $mu in D("Ent"_m)$. If $"Ent"_m$ is $K$-convex, we have
   $
-    abs(D^- "Ent"_m)(mu)=sup_(nu != mu)(("Ent"_m (mu)-"Ent"_m (nu))/(w_2 (mu, nu))+K/2 w_2 (mu,nu))^+.
+    abs(D^- "Ent"_m)(mu)=sup_(nu != mu)[("Ent"_m (mu)-"Ent"_m (nu))/(w_2 (mu, nu))+K/2 w_2 (mu,nu)]^+.
   $
   In particular, $abs(D^- "Ent"_m)$ is lower semicontinuous. It is also an upper gradient:
   $
@@ -201,7 +201,32 @@ Let's recall some definitions from the previous talks:
 ] <Upper-gradient>
 
 #proof[
+  Let $mu_0=mu$. $K$-convexity implies for all $mu_1 in D("Ent"_m)$ and $t in [0,1]$:
+  // $
+  //   "Ent"_m (mu_t)<=(1-t) "Ent"_m (mu_0)+t"Ent"_m (mu_1)-K/2 t(1-t) w^2_2 (mu_0,mu_1) wide forall t in [0,1]
+  // $
+  // implies
+  $
+    "Ent"_m (mu_t) - "Ent"_m (mu_0)<=t ("Ent"_m (mu_1)-"Ent"_m (mu_0))-K/2 t(1-t) w^2_2 (mu_0,mu_1).
+  $
+  Now we use $w(mu_0,mu_t)=t w(mu_0,mu_1)$ and multiply by $-1$ to get
+  $
+    ("Ent"_m (mu_0) - "Ent"_m (mu_t))^+/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0) - "Ent"_m (mu_t))/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2(mu_0,mu_1))+K/2 (1-t) w_2 (mu_0,mu_1).
+  $
+  And thus
+  $
+    underbrace(limsup_(nu->mu_0) ("Ent"_m (mu_0)-"Ent"_m (nu))^+/(w_2 (mu_0, nu)),abs(D^- "Ent"_m)(mu_0))&>=("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2 (mu_0, mu_1))+K/2 w_2 (mu_0,mu_1) wide forall mu_1!=mu_0. \
+    &>=[("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2 (mu_0, mu_1))+K/2 w_2 (mu_0,mu_1)]^+.
+  $
+  If $"Ent"_m (mu_1)=oo$ then the right hand side is $0$ and the inequality is trivial.
 
+  Now we prove the inequality in the other direction. We have
+  $
+    ("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1))<=("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)) + K/2 w_2 (mu_0,mu_1)+abs(K)/2 w_2 (mu_0,mu_1) \
+    =>(("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)))^+<=(("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)) + K/2 w_2 (mu_0,mu_1))^++abs(K)/2 w_2 (mu_0,mu_1) \
+    <=sup_(nu!=mu_0)(("Ent"_m (mu_0) - "Ent"_m (nu))/(w_2(mu_0,nu)) + K/2 w_2 (mu_0,nu))^++abs(K)/2 w_2 (mu_0,mu_1)
+  $
+  Taking $limsup_(mu_1->mu_0)$ on both sides yields the inequality.
 ]
 
 We can also find a concrete formula for the slope. For this, we first need to prove "$<=$" in the special case where $f$ is Lipschitz:
@@ -270,7 +295,7 @@ Thus, we can even show the following.
   $
     abs(D^- "Ent"_m)^2(mu)=I(f).
   $
-]
+] <SlopeIsFisher>
 
 #proof[
   "$gt.eq$": Let $f_t$ be the heat flow from $f_0:=f$ and let $mu_t:=f_t mu$. Then (because of @Kuwada-Lemma)
@@ -288,4 +313,47 @@ Thus, we can even show the following.
   Divide by $w_2 (mu_0,mu_t)$ and let $t->0$. The fisher information $I$ is lower semicontinuous since $I(f)=8"Ch"(sqrt(f))$ and $"Ch"$ is. 
 
   "$<=$": In accordance to @RelaxedGradient choose Lipschitz $g_n->sqrt(f)$ in $L^2(m)$ with $"lip" g_n->abs(nabla sqrt(f))_*$ in $L^2(m)$.
+]
+
+With this, we can show the following.
+
+#theorem[
+  If $"Ent"_m$ is $K$-convex, $abs(D^- "Ent"_m)^2$ is convex along linear interpolations $(1-t)mu_0+t mu_1$ in $cal(P)_2 (M)$.
+]
+
+#proof[
+  Let $mu_0,mu_1 in cal(P)_2 (M)$, $t in [0,1]$ and $mu_t:=(1-t)mu_0+t mu_1$. We have to show
+  $
+    abs(D^- "Ent"_m)^2 (mu_t)<=(1-t)abs(D^- "Ent"_m)^2 (mu_0)+t abs(D^- "Ent"_m)^2 (mu_1).
+  $
+  If the right hand side is $+oo$ there is nothing to show. Otherwise $abs(D^- "Ent"_m)(mu_i)<oo$, so in particular $mu_i=f_i m$ for $i=0,1$, and then $mu_t=f_t m$ with $f_t:=(1-t)f_0+t f_1$. Using @SlopeIsFisher it therefore suffices to show
+  $
+    I(f_t)<=(1-t)I(f_0)+t I(f_1).
+  $
+
+  *Step 1: The integrand is jointly convex.* Define $Phi:[0,oo) times [0,oo)->[0,oo]$ by
+  $
+    Phi(a,b):=cases(
+      a^2\/b quad & "if" b>0,
+      0 & "if" a=b=0,
+      +oo & "if" a>0"," b=0.
+    )
+  $
+  We claim that $Phi$ is convex and increasing in $a$. Monotonicity is clear. For convexity let $(a_0,b_0),(a_1,b_1)$ with $b_0,b_1>0$ (if $b_i=0$, then either $Phi(a_i,b_i)=oo$ and there is nothing to show, or $a_i=b_i=0$ and the claim reduces to the homogeneity $Phi(s a,s b)=s Phi(a,b)$). By Cauchy-Schwarz
+  $
+    ((1-t)a_0+t a_1)^2&=(sqrt((1-t)b_0) dot sqrt(1-t) a_0/sqrt(b_0)+sqrt(t b_1) dot sqrt(t) a_1/sqrt(b_1))^2 \
+    &<=((1-t)b_0+t b_1)((1-t)a_0^2/b_0+t a_1^2/b_1).
+  $
+  Dividing by $(1-t)b_0+t b_1>0$ gives $Phi((1-t)a_0+t a_1,(1-t)b_0+t b_1)<=(1-t)Phi(a_0,b_0)+t Phi(a_1,b_1)$.
+
+  *Step 2: Pointwise estimate.* We use two properties of the relaxed gradient from the last talk:
+  - it is sublinear: $abs(nabla((1-t)f_0+t f_1))_*<=(1-t)abs(nabla f_0)_*+t abs(nabla f_1)_*$ $m$-a.e.,
+  - it is local: $abs(nabla f)_*=0$ $m$-a.e. on ${f=0}$.
+  By locality, $I(f)=integral Phi(abs(nabla f)_*,f) dd(m)$, where the set ${f=0}$ does not contribute. Using first that $Phi$ is increasing in $a$ and then Step 1, we get $m$-a.e.
+  $
+    Phi(abs(nabla f_t)_*,f_t)&<=Phi((1-t)abs(nabla f_0)_*+t abs(nabla f_1)_*,(1-t)f_0+t f_1) \
+    &<=(1-t)Phi(abs(nabla f_0)_*,f_0)+t Phi(abs(nabla f_1)_*,f_1).
+  $
+
+  *Step 3: Integrate.* Integrating over $M$ yields $I(f_t)<=(1-t)I(f_0)+t I(f_1)$, which by @SlopeIsFisher is the claim.
 ]
