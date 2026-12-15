@@ -207,26 +207,26 @@ Let's recall some definitions from the previous talks:
   // $
   // implies
   $
-    "Ent"_m (mu_t) - "Ent"_m (mu_0)<=t ("Ent"_m (mu_1)-"Ent"_m (mu_0))-K/2 t(1-t) w^2_2 (mu_0,mu_1).
+    "Ent"_m (mu_t) - "Ent"_m (mu_0)<=t ("Ent"_m (mu_1)-"Ent"_m (mu_0))-K/2 t(1-t) underbrace(w^2_2 (mu_0,mu_1),=:w^2).
   $
-  Now we use $w(mu_0,mu_t)=t w(mu_0,mu_1)$ and multiply by $-1$ to get
+  Now we use $w(mu_0,mu_t)=t w$ and multiply by $-1$ to get
   $
-    ("Ent"_m (mu_0) - "Ent"_m (mu_t))^+/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0) - "Ent"_m (mu_t))/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2(mu_0,mu_1))+K/2 (1-t) w_2 (mu_0,mu_1).
+    ("Ent"_m (mu_0) - "Ent"_m (mu_t))^+/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0) - "Ent"_m (mu_t))/(w_2(mu_0,mu_t))>=underbrace(("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2),=:a)+K/2 (1-t) w_2.
   $
   And thus
   $
-    underbrace(limsup_(nu->mu_0) ("Ent"_m (mu_0)-"Ent"_m (nu))^+/(w_2 (mu_0, nu)),abs(D^- "Ent"_m)(mu_0))&>=("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2 (mu_0, mu_1))+K/2 w_2 (mu_0,mu_1) wide forall mu_1!=mu_0. \
-    &>=[("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2 (mu_0, mu_1))+K/2 w_2 (mu_0,mu_1)]^+.
+    underbrace(limsup_(nu->mu_0) ("Ent"_m (mu_0)-"Ent"_m (nu))^+/(w_2 (mu_0, nu)),abs(D^- "Ent"_m)(mu_0))&>=a+K/2 w_2  wide forall mu_1!=mu_0. \
+    &>=[a+K/2 w_2 ]^+.
   $
   If $"Ent"_m (mu_1)=oo$ then the right hand side is $0$ and the inequality is trivial.
 
   Now we prove the inequality in the other direction. We have
   $
-    ("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1))<=("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)) + K/2 w_2 (mu_0,mu_1)+abs(K)/2 w_2 (mu_0,mu_1) \
-    =>(("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)))^+<=(("Ent"_m (mu_0) - "Ent"_m (mu_1))/(w_2(mu_0,mu_1)) + K/2 w_2 (mu_0,mu_1))^++abs(K)/2 w_2 (mu_0,mu_1) \
-    <=sup_(nu!=mu_0)(("Ent"_m (mu_0) - "Ent"_m (nu))/(w_2(mu_0,nu)) + K/2 w_2 (mu_0,nu))^++abs(K)/2 w_2 (mu_0,mu_1)
+    a<=a + K/2 w_2 +abs(K)/2 w_2 \
+    =>a^+<=(a + K/2 w_2 )^++abs(K)/2 w_2 \
+    /* <=sup_(nu!=mu_0)(("Ent"_m (mu_0) - "Ent"_m (nu))/(w_2(mu_0,nu)) + K/2 w_2 (mu_0,nu))^++abs(K)/2 w_2 (mu_0,mu_1) */
   $
-  Taking $limsup_(mu_1->mu_0)$ on both sides yields the inequality.
+  Taking $limsup_(mu_1->mu_0)$ on both sides yields the inequality (because $w_2->0$).
 ]
 
 We can also find a concrete formula for the slope. For this, we first need to prove "$<=$" in the special case where $f$ is Lipschitz:
@@ -251,7 +251,7 @@ We can also find a concrete formula for the slope. For this, we first need to pr
   $
   Where $L(x,y):=(log f(x)-log f(y))^+\/d(x,y), L(x,x):=("lip" f(x))\/f(x)$. Thus we have
   $
-    abs(D^- "Ent"_m)^2 (mu)<=/* lim_(n->oo)integral L^2 dd(pi_n)= */liminf_(n->oo) integral L^2 dd(pi_n)=liminf_(n->oo)integral integral L^2(x,y) dd(pi_(n,x))(y) dd(mu)(x).
+    abs(D^- "Ent"_m)^2 (mu)<=/* lim_(n->oo)integral L^2 dd(pi_n)= */limsup_(n->oo) integral L^2 dd(pi_n)=limsup_(n->oo)integral integral L^2(x,y) dd(pi_(n,x))(y) dd(mu)(x).
   $
   Since $integral (integral d^2(x,y) dd(pi_(n,x))(y))dd(mu)(x)=w_2^2 (mu,mu_n)->0$ as $n->oo$, after passing to a subsequence (which does not affect the inequality above, as it holds along every subsequence) we can assume
   $
