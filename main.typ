@@ -15,6 +15,3 @@
 }
 
 #bibliography("zotero.bib", title: "References")
-
-
-

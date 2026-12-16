@@ -22,7 +22,7 @@ Let $(M,d,m)$ be a compact metric measure space with $M$, such that $"Ent"_m:cal
     &<="Ent"_m (mu_0)-1/2 integral_0^t (abs(dot(mu)_r^1)^2+abs(dot(mu)_r^2)^2)/2 dd(r) \ 
     & wide -1/2 integral_0^t (abs(D^- "Ent"_m)^2(mu_r^1)+abs(D^- "Ent"_m)^2(mu_r^2))/2 dd(r).
   $
-  The curve $overline(mu)_t:=(mu_t^1+mu_t^2)\/2$ is also absolutely continuous and should therefore satisfy the upper-gradient property (@Upper-gradient). But using @convex-metric-derivative, @properties_Ent and ? we get
+  The curve $overline(mu)_t:=(mu_t^1+mu_t^2)\/2$ is also absolutely continuous and should therefore satisfy the upper-gradient property (@Upper-gradient). But using @convex-metric-derivative, @properties_Ent and @SlopeIsConvex we get
   $
     "Ent"_m (overline(mu)_t)<"Ent"_m (mu_0)-1/2 integral_0^t abs(dot(overline(mu))_r)^2 dd(r)-1/2 integral_0^t abs(D^- "Ent"_m)^2(overline(mu)_r) dd(r)
   $

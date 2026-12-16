@@ -2,7 +2,7 @@
 
 #import "@preview/cetz:0.5.3": canvas, draw
 
-= From last week
+= From previous talks
 
 #theorem[
   For $f in D("Ch")$ there is a unique $abs(nabla f)_* in L^2 (m)$, the relaxed gradient, s.t.
@@ -10,6 +10,49 @@
 
   - there are lipschitz $f_n->f$ in $L^2(m)$ with $"lip" f_n->abs(nabla f)_*$ in $L^2(m)$.
 ] <RelaxedGradient>
+
+#def[
+  If $(M,d,m)$ is a compact metric measure space with a _finite_ measure $m$, we define
+  - the _entropy_
+    $
+      "Ent"_m: cal(P)_2 (M)&->RR union {oo} \
+      mu&|->cases(
+        display(integral_M rho log(rho) dd(m)) quad& "if" mu=rho m,
+        +oo & "else"
+      )
+    $
+    
+  - and we say that the entropy is _$K$-convex_ if for any two $mu_0,mu_1 in D("Ent"_m)$ there exists a constant speed geodesic $mu_t:[0,1]->cal(P)_2 (M)$ s.t.
+    $
+      "Ent"_m (mu_t)<=(1-t) "Ent"_m (mu_0)+t"Ent"_m (mu_1)-K/2 t(1-t) w^2_2 (mu_0,mu_1) wide forall t in [0,1].
+    $
+  
+  - For $f>=0$ we define the _Fisher information_
+    $
+      I(f):=integral_{f>0} abs(nabla f)_*^2/f dd(m)=4 integral abs(nabla sqrt(f))_*^2 dd(m)=8"Ch"(sqrt(f)) in [0,oo],
+    $
+    with $I(f):=oo$ if $sqrt(f) in.not D("Ch")$.
+] <EntropyAndFisherInformation>
+
+
+
+#lem[
+  Let $f_0 in L^2(m)$ with $f_0>=0$ and $integral f_0 dd(m)=1$, and let $(f_t)_(t>=0)$ be its heat flow. Then $f_t>=0$ and $integral f_t dd(m)=1$ for all $t>=0$, $t|->"Ent"_m (f_t m)$ is continuous on $[0,oo)$, locally absolutely continuous on $(0,oo)$, and
+  $
+    dv(, t) "Ent"_m (f_t m)=-I(f_t) wide "for a.e." t>0.
+  $
+  In particular,
+  $
+    "Ent"_m (f_0 m)-"Ent"_m (f_t m)=integral_0^t I(f_r) dd(r) wide forall t>=0.
+  $
+] <EntropyDissipation>
+
+#proof[
+  See @ambrosio_calculus_2014[§ 4]. Formally, using $dv(, t) f_t=Delta f_t$ and integration by parts,
+  $
+    dv(, t) integral f_t log f_t dd(m)=integral (log f_t+1) Delta f_t dd(m)=-integral nabla log f_t dot nabla f_t dd(m)=-integral abs(nabla f_t)^2/f_t dd(m)=-I(f_t).
+  $
+]
 
 = Preliminaries <NameKapitel1>
 
@@ -157,25 +200,6 @@ We will use the following lemma to prove uniqueness for the Wasserstein-Gradient
   Setting $mu^i=mu^i_(t+h)$ and $nu^i=mu^i_t$ we arrive at the result.
 ]
 
-Let's recall some definitions from the previous talks:
-
-#def[
-  For _finite_ $m$ we define
-  - the _entropy_
-    $
-      "Ent"_m: cal(P)_2 (M)&->RR union {oo} \
-      mu&|->cases(
-        display(integral_M rho log(rho) dd(m)) quad& "if" mu=rho m,
-        +oo & "else"
-      )
-    $
-    
-  - and we say that the entropy is _$K$-convex_ if for any two $mu_0,mu_1 in D("Ent"_m)$ there exists a constant speed geodesic $mu_t:[0,1]->cal(P)_2 (M)$ s.t.
-    $
-      "Ent"_m (mu_t)<=(1-t) "Ent"_m (mu_0)+t"Ent"_m (mu_1)-K/2 t(1-t) w^2_2 (mu_0,mu_1) wide forall t in [0,1].
-    $
-]
-
 #lem[
   - $"Ent"_m$ is lower semicontinuous under weak convergence (for finite $m$), hence also under $w_2$-convergence.
 
@@ -190,43 +214,48 @@ Let's recall some definitions from the previous talks:
 ]
 
 #lem[
-  Let $mu in D("Ent"_m)$. If $"Ent"_m$ is $K$-convex, we have
-  $
-    abs(D^- "Ent"_m)(mu)=sup_(nu != mu)[("Ent"_m (mu)-"Ent"_m (nu))/(w_2 (mu, nu))+K/2 w_2 (mu,nu)]^+.
-  $
-  In particular, $abs(D^- "Ent"_m)$ is lower semicontinuous. It is also an upper gradient:
-  $
-    "Ent"_m (mu_t)>="Ent"_m (mu_0)-integral_0^t abs(D^- "Ent"_m)(mu_r) abs(dot(mu)_r) dd(r).
-  $
+  #set enum(numbering: "(a)")
+  Let $"Ent"_m$ be $K$-convex. /*(By @properties_Ent it is lower semicontinuous, and $"Ent"_m equiv.not oo$, since e.g. $"Ent"_m (m\/m(M))<oo$.)*/
+
+  + For all $mu in cal(P)_2 (M)$ we have
+    $
+      abs(D^- "Ent"_m)(mu)=sup_(nu != mu)[("Ent"_m (mu)-"Ent"_m (nu))/(w_2 (mu, nu))+K/2 w_2 (mu,nu)]^+.
+    $ <slope-formula>
+    In particular, for all $mu != nu$ with $"Ent"_m (mu),"Ent"_m (nu)<oo$
+    $
+      "Ent"_m (mu)-"Ent"_m (nu)<=abs(D^- "Ent"_m)(mu) w_2 (mu,nu)-K/2 w_2 (mu,nu)^2.
+    $
+    Moreover, $abs(D^- "Ent"_m)$ is lower semicontinuous.
+
+  + $abs(D^- "Ent"_m)$ is an upper gradient: for every absolutely continuous curve $(mu_t)_(t>=0)$ in $cal(P)_2 (M)$ we have
+    $
+      "Ent"_m (mu_t)>="Ent"_m (mu_s)-integral_s^t abs(D^- "Ent"_m)(mu_r) abs(dot(mu)_r) dd(r) wide forall 0<=s<=t.
+    $ <upper-gradient-ineq>
+    (If the integral is infinite, the inequality is trivially true.)
 ] <Upper-gradient>
 
 #proof[
-  Let $mu_0=mu$. $K$-convexity implies for all $mu_1 in D("Ent"_m)$ and $t in [0,1]$:
-  // $
-  //   "Ent"_m (mu_t)<=(1-t) "Ent"_m (mu_0)+t"Ent"_m (mu_1)-K/2 t(1-t) w^2_2 (mu_0,mu_1) wide forall t in [0,1]
-  // $
-  // implies
+  *(a)* If $"Ent"_m (mu)=oo$, both sides of @slope-formula are $+oo$: the left hand side by the convention $abs(D^- "Ent"_m)=+oo$ outside of $D("Ent"_m)$, the right hand side by choosing any $nu in D("Ent"_m)$. So let $mu in D("Ent"_m)$ and $nu in D("Ent"_m)$ with $nu != mu$ (if $"Ent"_m (nu)=oo$, the bracket on the right hand side is $-oo$ and does not contribute to the supremum). Let $(gamma_t)_(t in [0,1])$ be the geodesic from $gamma_0=mu$ to $gamma_1=nu$ given by $K$-convexity and write $w:=w_2 (mu,nu)$. Then for all $t in (0,1]$
   $
-    "Ent"_m (mu_t) - "Ent"_m (mu_0)<=t ("Ent"_m (mu_1)-"Ent"_m (mu_0))-K/2 t(1-t) underbrace(w^2_2 (mu_0,mu_1),=:w^2).
+    "Ent"_m (gamma_t) - "Ent"_m (mu)<=t ("Ent"_m (nu)-"Ent"_m (mu))-K/2 t(1-t) w^2.
   $
-  Now we use $w(mu_0,mu_t)=t w$ and multiply by $-1$ to get
+  Now we use $w_2 (mu,gamma_t)=t w$, divide by $t w$ and multiply by $-1$ to get
   $
-    ("Ent"_m (mu_0) - "Ent"_m (mu_t))^+/(w_2(mu_0,mu_t))>=("Ent"_m (mu_0) - "Ent"_m (mu_t))/(w_2(mu_0,mu_t))>=underbrace(("Ent"_m (mu_0)-"Ent"_m (mu_1))/(w_2),=:a)+K/2 (1-t) w_2.
+    ("Ent"_m (mu) - "Ent"_m (gamma_t))^+/(w_2 (mu,gamma_t))>=("Ent"_m (mu) - "Ent"_m (gamma_t))/(w_2 (mu,gamma_t))>=underbrace(("Ent"_m (mu)-"Ent"_m (nu))/w,=:a)+K/2 (1-t) w.
   $
-  And thus
+  Since $gamma_t->mu$ as $t->0$, the left hand side is bounded by $abs(D^- "Ent"_m)(mu)$ in the limit, hence
   $
-    underbrace(limsup_(nu->mu_0) ("Ent"_m (mu_0)-"Ent"_m (nu))^+/(w_2 (mu_0, nu)),abs(D^- "Ent"_m)(mu_0))&>=a+K/2 w_2  wide forall mu_1!=mu_0. \
-    &>=[a+K/2 w_2 ]^+.
+    abs(D^- "Ent"_m)(mu)>=a+K/2 w.
   $
-  If $"Ent"_m (mu_1)=oo$ then the right hand side is $0$ and the inequality is trivial.
+  As also $abs(D^- "Ent"_m)(mu)>=0$, we get $abs(D^- "Ent"_m)(mu)>=[a+K/2 w]^+$. Taking the supremum over $nu$ gives "$>=$" in @slope-formula. Multiplying $abs(D^- "Ent"_m)(mu)>=a+K/2 w$ by $w$ gives the second inequality in (a).
 
-  Now we prove the inequality in the other direction. We have
+  For "$<=$" note that $a<=a + K/2 w +abs(K)/2 w$, hence
   $
-    a<=a + K/2 w_2 +abs(K)/2 w_2 \
-    =>a^+<=(a + K/2 w_2 )^++abs(K)/2 w_2 \
-    /* <=sup_(nu!=mu_0)(("Ent"_m (mu_0) - "Ent"_m (nu))/(w_2(mu_0,nu)) + K/2 w_2 (mu_0,nu))^++abs(K)/2 w_2 (mu_0,mu_1) */
+    a^+<=(a + K/2 w)^++abs(K)/2 w<=sup_(nu'!=mu)[("Ent"_m (mu) - "Ent"_m (nu'))/(w_2 (mu,nu')) + K/2 w_2 (mu,nu')]^++abs(K)/2 w_2 (mu,nu).
   $
-  Taking $limsup_(mu_1->mu_0)$ on both sides yields the inequality (because $w_2->0$).
+  Taking $limsup_(nu->mu)$ on both sides yields the inequality, because $w_2 (mu,nu)->0$ and the $limsup$ of the left hand side is $abs(D^- "Ent"_m)(mu)$.
+
+  The lower semicontinuity of $abs(D^- "Ent"_m)$ and part (b) can be found in @ambrosio_gradient_2008[Thm. 2.4.9, Cor. 2.4.10].
 ]
 
 We can also find a concrete formula for the slope. For this, we first need to prove "$<=$" in the special case where $f$ is Lipschitz:
@@ -280,25 +309,25 @@ We can also find a concrete formula for the slope. For this, we first need to pr
 #Aussage("Kuwada-Lemma")[
   Let $f_0 in L^2(m)$ be a function s.t. $f_0>=0$ and $integral f_0 dd(m)=1$ and whose heat flow is given by $f_t in L^2(m)$ for any $t>=0$. Then $mu_t:=f_t m$ is an absolutely continuous curve in $cal(P)_2 (M)$ and
   $
-    abs(dot(mu)_t)^2<=I(f_t)=integral_{f_t>0} abs(nabla f_t)_*^2/f_t dd(m) wide "for a.e." t>0
+    abs(dot(mu)_t)^2<=I(f_t)=integral abs(nabla f_t)_*^2/f_t dd(m) wide "for a.e." t>0
   $
 ] <Kuwada-Lemma>
 
 #proof[
-
+  See @ambrosio_calculus_2014[Lemma 6.1]. The idea goes back to @kuwada_duality_2010.
 ]
 
 Thus, we can even show the following.
 
 #lem[
-  Let $"Ent"_m$ be $K$-convex. Then, for every $mu=f m$,
+  Let $"Ent"_m$ be $K$-convex. Then, for every $mu=f m in D("Ent"_m)$ with $f in L^2(m)$ we have
   $
     abs(D^- "Ent"_m)^2(mu)=I(f).
   $
 ] <SlopeIsFisher>
 
 #proof[
-  "$gt.eq$": Let $f_t$ be the heat flow from $f_0:=f$ and let $mu_t:=f_t mu$. Then (because of @Kuwada-Lemma)
+  "$gt.eq$": Let $f_t$ be the heat flow from $f_0:=f$ and let $mu_t:=f_t m$. Then (because of @EntropyAndFisherInformation and @Kuwada-Lemma)
   $
     "Ent"_m (mu_0)-"Ent"_m (mu_t)=integral_0^t I(f_r) dd(r)>=1/2 integral_0^t I(f_r) dd(r)+1/2 integral_0^t abs(dot(mu)_r)^2 dd(r).
   $
@@ -310,16 +339,16 @@ Thus, we can even show the following.
   $
     >=1/t (integral_0^t sqrt(I(f_r))dd(r))(integral_0^t abs(dot(mu)_r)dd(r))>=1/t (integral_0^t sqrt(I(f_r))dd(r)) w_2 (mu_0,mu_t)
   $
-  Divide by $w_2 (mu_0,mu_t)$ and let $t->0$. The fisher information $I$ is lower semicontinuous since $I(f)=8"Ch"(sqrt(f))$ and $"Ch"$ is. 
+  Divide by $w_2 (mu_0,mu_t)$ and let $t->0$. The Fisher information $I$ is lower semicontinuous since $I(f)=8"Ch"(sqrt(f))$ and $"Ch"$ is. 
 
-  "$<=$": In accordance to @RelaxedGradient choose Lipschitz $g_n->sqrt(f)$ in $L^2(m)$ with $"lip" g_n->abs(nabla sqrt(f))_*$ in $L^2(m)$.
+  "$<=$": In accordance to @RelaxedGradient choose Lipschitz $g_n->sqrt(f)$ in $L^2(m)$ with $"lip" g_n->abs(nabla sqrt(f))_*$ in $L^2(m)$. Make them bounded below by $epsilon_n>0$ and normalize them. Call the result $sqrt(f_n)$. @WithLipschitzFirst gives $abs(D^- "Ent"_m)^2(f_n m)<=4 integral ("lip"sqrt(f_n))^2 dd(m)->I(f)$. Since $f_n m->f m$ weakly (hence also in $w_2$ because $M$ is compact), lower semicontinuity of $abs(D^- "Ent"_m)$ gives the result.
 ]
 
 With this, we can show the following.
 
-#theorem[
+#lem[
   If $"Ent"_m$ is $K$-convex, $abs(D^- "Ent"_m)^2$ is convex along linear interpolations $(1-t)mu_0+t mu_1$ in $cal(P)_2 (M)$.
-]
+] <SlopeIsConvex>
 
 #proof[
   Let $mu_0,mu_1 in cal(P)_2 (M)$, $t in [0,1]$ and $mu_t:=(1-t)mu_0+t mu_1$. We have to show
