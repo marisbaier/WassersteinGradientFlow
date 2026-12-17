@@ -160,7 +160,7 @@ In this section, let $(X,d)$ be a metric space.
 
 
 
-= Idk?
+= Lemmata needed to show heat flow = entropy flow and uniqueness
 In this section, let $(M,d,m)$ be a compact metric measure space and $w_2:cal(P)_2 (M) times cal(P)_2 (M)->[0,oo)$ be the Wasserstein distance. 
 
 #rem[

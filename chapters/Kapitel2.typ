@@ -1,7 +1,7 @@
 #import "../utils/defines.typ": *
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
-= Chapter 2 <NameKapitel2>
+= Applying the Lemmata <NameKapitel2>
 Let $(M,d,m)$ be a compact metric measure space with $M$, such that $"Ent"_m:cal(P)_2 (M)->RR union {oo}$ is $K$-convex.
 
 #def[
